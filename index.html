@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SmartCity | Citizen Grievance Platform</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="toast"></div>
+
+<section id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <select id="authLang" class="auth-lang" onchange="changeLanguage(this)" aria-label="Language">
+      <option value="en">English</option>
+      <option value="te">తెలుగు</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+    <div class="brand">🏙️ <span>SmartCity</span></div>
+    <p class="muted center" data-i18n="tagline">AI-Enabled Citizen Grievance & Urban Governance</p>
+
+    <div class="auth-tabs">
+      <button id="loginTab" class="active" onclick="showLogin()" data-i18n="tabLogin">Login</button>
+      <button id="signupTab" onclick="showSignup()" data-i18n="tabSignup">Create Account</button>
+    </div>
+
+    <form id="loginForm" onsubmit="login(event)">
+      <label data-i18n="lblEmail">Email</label>
+      <input id="loginEmail" type="email" placeholder="Enter email" data-i18n-ph="phEmail" required>
+      <label data-i18n="lblPassword">Password</label>
+      <input id="loginPassword" type="password" placeholder="Enter password" data-i18n-ph="phPassword" required>
+      <button class="btn primary full" data-i18n="btnLogin">Login</button>
+    </form>
+
+    <form id="signupForm" class="hidden" onsubmit="signup(event)">
+      <label data-i18n="lblName">Full Name</label>
+      <input id="signupName" placeholder="Your name" data-i18n-ph="phName" required>
+      <label data-i18n="lblEmail">Email</label>
+      <input id="signupEmail" type="email" placeholder="Email" data-i18n-ph="phEmail" required>
+      <label data-i18n="lblPhone">Phone</label>
+      <input id="signupPhone" placeholder="Phone number" data-i18n-ph="phPhone">
+      <label data-i18n="lblPassword">Password</label>
+      <input id="signupPassword" type="password" placeholder="Create password" data-i18n-ph="phNewPassword" required>
+      <button class="btn primary full" data-i18n="btnSignup">Create Account</button>
+    </form>
+
+    <div class="demo-login">
+      <b data-i18n="demoLogin">demo Login</b><br>
+      <span data-i18n="lblEmail">Email</span>: demo@gmail.com<br><span data-i18n="lblPassword">Password</span>:123456<br>
+    </div>
+  </div>
+</section>
+
+<div id="app" class="hidden">
+<header class="topbar">
+  <div class="brand">🏙️ <span>SmartCity</span></div>
+  <nav>
+    <button data-page="home" onclick="showPage('home')" data-i18n="navHome">Home</button>
+    <button data-page="complaint" onclick="showPage('complaint')" data-i18n="navComplaint">Complaint</button>
+    <button data-page="tracking" onclick="showPage('tracking')" data-i18n="navTracking">Tracking</button>
+    <button data-page="profile" onclick="showPage('profile')" data-i18n="navProfile">Profile</button>
+    <button id="feedbackNav" data-page="feedback" class="hidden" onclick="showPage('feedback')">⭐ <span data-i18n="navFeedback">Feedback</span></button>
+    <button id="adminNav" data-page="admin" class="hidden" onclick="showPage('admin')" data-i18n="navAdmin">Admin</button>
+  </nav>
+  <div class="top-actions">
+    <button class="icon-btn" onclick="openNotifications()">🔔 <span id="notificationCount"></span></button>
+    <select id="languageSelect" onchange="changeLanguage(this)">
+      <option value="en">English</option>
+      <option value="te">తెలుగు</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+    <button class="btn outline" onclick="logout()" data-i18n="logout">Logout</button>
+  </div>
+</header>
+
+<main>
+
+<section id="homePage" class="page">
+  <div class="hero">
+    <div>
+      <span class="eyebrow" data-i18n="eyebrowHome">SMART CITY • CITIZEN FIRST</span>
+      <h1 data-i18n="heroTitle">Report. Track. Resolve.</h1>
+      <p data-i18n="heroText">Describe any civic problem and receive AI-based category, department and submission guidance.</p>
+      <button class="btn primary" onclick="showPage('complaint')" data-i18n="reportBtn">Report a Problem</button>
+    </div>
+    <div class="hero-art">🏙️<div>🤖</div>📍</div>
+  </div>
+
+  <div class="grid three">
+    <div class="feature card"><span>🤖</span><h3 data-i18n="aiGuidance">AI Guidance</h3><p data-i18n="aiGuidanceText">Understand where your complaint belongs before submitting.</p></div>
+    <div class="feature card"><span>📍</span><h3 data-i18n="locationEvidence">Location & Evidence</h3><p data-i18n="locationEvidenceText">Use GPS and upload an image to provide useful evidence.</p></div>
+    <div class="feature card"><span>📊</span><h3 data-i18n="liveTracking">Live Tracking</h3><p data-i18n="liveTrackingText">Follow department action, remarks and resolution timeline.</p></div>
+  </div>
+
+  <div class="card assistant">
+    <div class="section-title"><div><span class="eyebrow" data-i18n="eyebrowAssistant">AI ASSISTANT</span><h2 data-i18n="assistantTitle">Citizen Assistant</h2></div><span class="status-dot">● <span data-i18n="online">Online</span></span></div>
+    <div id="chatBox" class="chat-box"><div class="bot-bubble" data-i18n="botGreeting">👋 Tell me your civic problem. I can suggest a category and department.</div></div>
+    <div class="chat-input"><input id="chatInput" placeholder="Example: water is leaking near my street" data-i18n-ph="chatPh" onkeydown="if(event.key==='Enter')sendChat()"><button class="btn primary" onclick="sendChat()" data-i18n="send">Send</button></div>
+  </div>
+</section>
+
+<section id="complaintPage" class="page hidden">
+  <div class="page-heading"><div><span class="eyebrow" data-i18n="eyebrowService">CITIZEN SERVICE</span><h1 data-i18n="complaintTitle">Register a Complaint</h1><p data-i18n="complaintSub">Write first, change language anytime, get AI guidance, then submit.</p></div></div>
+
+  <div class="complaint-layout">
+    <div>
+      <div class="card">
+        <label data-i18n="problemLabel">Describe your problem</label>
+        <textarea id="description" rows="7" placeholder="Example: There is a large pothole near the college..." data-i18n-ph="descPh" oninput="clearAIIfNeeded()"></textarea>
+        <div class="row">
+          <button class="btn primary" onclick="classifyComplaint()">🤖 <span data-i18n="aiButton">Get AI Guidance</span></button>
+          <button class="btn secondary" onclick="translateComplaint()">🌐 <span data-i18n="translateButton">Update Language</span></button>
+        </div>
+        <div id="aiResult" class="ai-panel hidden"></div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="detailsTitle">Complaint Details</h3>
+        <label data-i18n="categoryLabel">Category</label>
+        <input id="category" readonly>
+        <label data-i18n="departmentLabel">Department</label>
+        <input id="department" readonly>
+        <div class="two">
+          <div><label data-i18n="priorityLabel">Priority</label><select id="priority"><option value="Low" data-i18n="v:Low">Low</option><option value="Medium" data-i18n="v:Medium" selected>Medium</option><option value="High" data-i18n="v:High">High</option><option value="Emergency" data-i18n="v:Emergency">Emergency</option></select></div>
+          <div><label data-i18n="locationLabel">Location / Area</label><input id="locationText" placeholder="Area or landmark" data-i18n-ph="locPh"></div>
+        </div>
+        <button class="btn secondary" onclick="getGPS()">📍 <span data-i18n="gpsButton">Use My GPS Location</span></button>
+        <p id="coordinates" class="muted">GPS not selected</p>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="evidenceTitle">Evidence</h3>
+        <label data-i18n="imageLabel">Upload a problem image</label>
+        <input id="image" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewImage(event)">
+        <img id="imagePreview" class="image-preview hidden">
+      </div>
+
+      <button class="btn primary large full" onclick="submitComplaint(event)" data-i18n="submitButton">Submit Complaint</button>
+    </div>
+
+    <aside>
+      <div class="card guide-card">
+        <h3>💡 <span data-i18n="beforeSubmit">Before You Submit</span></h3>
+        <ul>
+          <li data-i18n="guide1">Clearly describe what happened.</li>
+          <li data-i18n="guide2">Add area or GPS location.</li>
+          <li data-i18n="guide3">Upload a clear image when possible.</li>
+          <li data-i18n="guide4">Review the AI category and department.</li>
+          <li data-i18n="guide5">You can change language after writing.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="trackingPage" class="page hidden">
+  <div class="page-heading"><div><span class="eyebrow" data-i18n="eyebrowMy">MY SERVICES</span><h1 data-i18n="trackingTitle">Complaint Tracking</h1><p data-i18n="trackingSub">See status, department, remarks and complete timeline.</p></div></div>
+  <div id="trackingList"></div>
+</section>
+
+<section id="profilePage" class="page hidden">
+  <div class="page-heading"><div><span class="eyebrow" data-i18n="eyebrowAccount">ACCOUNT</span><h1 data-i18n="profileTitle">My Profile</h1></div></div>
+  <div id="profileData"></div>
+</section>
+
+<section id="feedbackPage" class="page hidden">
+  <div class="page-heading"><div><span class="eyebrow" data-i18n="eyebrowVoice">CITIZEN VOICE</span><h1 data-i18n="fbPageTitle">Complaint Feedback</h1><p data-i18n="fbPageSub">Rate the repair after the administrator marks your complaint as resolved.</p></div></div>
+  <div id="feedbackPageList"></div>
+</section>
+
+<section id="adminPage" class="page hidden">
+  <div class="admin-banner"><div><span class="eyebrow" data-i18n="eyebrowAdmin">SECURE GOVERNANCE CONSOLE</span><h1 data-i18n="adminTitle">Admin Complaint Management</h1><p data-i18n="adminSub">Review citizen reports, assign departments, add remarks, and upload after-repair evidence before resolving complaints.</p></div><div class="admin-shield">🛡️</div></div>
+  <div id="adminStats" class="grid four admin-stats"></div>
+  <div class="admin-layout">
+    <div><div class="section-title"><h2 data-i18n="queueTitle">Complaint Queue</h2><button class="btn secondary" onclick="loadAdmin()" data-i18n="refresh">↻ Refresh Queue</button></div><div id="adminComplaints"></div></div>
+    <div class="card sticky admin-feedback-card"><h2>⭐ <span data-i18n="adminFbTitle">Citizen Feedback</span></h2><p class="muted" data-i18n="adminFbSub">Ratings and comments after resolution.</p><div id="adminFeedback"></div></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div id="notificationPanel" class="notification-panel hidden">
+  <div class="panel-head"><h3 data-i18n="notifTitle">Notifications</h3><button onclick="closeNotifications()">✕</button></div>
+  <div id="notifications"></div>
+</div>
+
+<!-- Review popup (opens when a complaint is resolved) -->
+<div id="reviewModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeReview()" aria-label="Close">✕</button>
+    <div id="reviewBody"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

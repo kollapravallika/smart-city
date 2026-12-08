@@ -1,0 +1,11 @@
+{
+  "name": "smart-city-citizen-platform",
+  "version": "4.0.0",
+  "description": "AI-enabled Smart City Citizen Grievance Guidance and Urban Governance Platform",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.2"
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "users": [
+    {
+      "id": "admin-pravallika",
+      "name": "Pravallika (Administrator)",
+      "email": "pravallika@gmail.com",
+      "phone": "",
+      "password": "d355ea68ee8a6d5ec41568be21352ce9457538d543dbc08c412a48d1d6740ed4",
+      "role": "admin",
+      "createdAt": "2026-10-04T16:56:19.852Z"
+    },
+    {
+      "id": "3f75d65a-3175-4f90-bc92-78ccb585add1",
+      "name": "pravallika Kolla",
+      "email": "kollapravallika27@gmail.com",
+      "phone": "0123456789",
+      "password": "e54fc6b51915e222ba6196747a19ebb8dfa651fd2b46a385a0ded647fbfefda0",
+      "role": "citizen",
+      "createdAt": "2026-10-04T16:57:25.990Z"
+    },
+    {
+      "id": "34161019-a162-46ce-a99a-244b0b2903b1",
+      "name": "varna",
+      "email": "varna@gamil.com",
+      "phone": "1234567890",
+      "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "role": "citizen",
+      "createdAt": "2026-10-05T05:22:58.994Z"
+    },
+    {
+      "id": "2db7646b-2ad2-452d-ad28-37c6f5fad3cd",
+      "name": "pravallika Kolla",
+      "email": "kollapravallika@gmail.com",
+      "phone": "0123456789",
+      "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "role": "citizen",
+      "createdAt": "2026-12-01T05:02:07.368Z"
+    }
+  ],
+  "complaints": [
+    {
+      "id": "SC-2026-000003",
+      "userId": "3f75d65a-3175-4f90-bc92-78ccb585add1",
+      "citizenName": "pravallika Kolla",
+      "citizenEmail": "kollapravallika27@gmail.com",
+      "citizenPhone": "0123456789",
+      "originalText": "road damage",
+      "displayText": "road damage",
+      "language": "en",
+      "category": "Roads & Potholes",
+      "department": "Roads Department",
+      "confidence": 0.79,
+      "priority": "Medium",
+      "locationText": "",
+      "latitude": "17.09805746229508",
+      "longitude": "81.91578748606557",
+      "image": "/uploads/1791274948540-9ff9e11973.jpg",
+      "resolutionImage": "/uploads/1791275008930-ffc4965e5d.png",
+      "status": "Resolved",
+      "adminRemarks": "",
+      "submittedAt": "2026-10-06T08:22:28.565Z",
+      "updatedAt": "2026-10-06T08:23:28.989Z",
+      "timeline": [
+        {
+          "status": "Registered",
+          "remark": "Complaint submitted by citizen.",
+          "at": "2026-10-06T08:22:28.565Z"
+        },
+        {
+          "status": "Resolved",
+          "remark": "Status changed to Resolved. Repair completed; after-repair photo uploaded.",
+          "at": "2026-10-06T08:23:28.989Z",
+          "photo": "/uploads/1791275008930-ffc4965e5d.png"
+        }
+      ]
+    },
+    {
+      "id": "SC-2026-000002",
+      "userId": "3f75d65a-3175-4f90-bc92-78ccb585add1",
+      "citizenName": "pravallika Kolla",
+      "citizenEmail": "kollapravallika27@gmail.com",
+      "citizenPhone": "0123456789",
+      "originalText": "road damage",
+      "displayText": "road damage",
+      "language": "en",
+      "category": "Roads & Potholes",
+      "department": "Roads Department",
+      "confidence": 0.79,
+      "priority": "Medium",
+      "locationText": "",
+      "latitude": "17.098156805077288",
+      "longitude": "81.91637584129319",
+      "image": "/uploads/1791173401318-76dd694e82.jpg",
+      "resolutionImage": "/uploads/1791178271451-b038ca03bc.png",
+      "status": "Resolved",
+      "adminRemarks": "your complaint is resolved",
+      "submittedAt": "2026-10-05T04:10:01.334Z",
+      "updatedAt": "2026-10-05T05:31:11.510Z",
+      "timeline": [
+        {
+          "status": "Registered",
+          "remark": "Complaint submitted by citizen.",
+          "at": "2026-10-05T04:10:01.334Z"
+        },
+        {
+          "status": "Resolved",
+          "remark": "your complaint is resolved Repair completed; after-repair photo uploaded.",
+          "at": "2026-10-05T05:31:11.510Z",
+          "photo": "/uploads/1791178271451-b038ca03bc.png"
+        }
+      ]
+    },
+    {
+      "id": "SC-2026-000001",
+      "userId": "3f75d65a-3175-4f90-bc92-78ccb585add1",
+      "citizenName": "pravallika Kolla",
+      "citizenEmail": "kollapravallika27@gmail.com",
+      "citizenPhone": "0123456789",
+      "originalText": "water leaking",
+      "displayText": "water leaking",
+      "language": "en",
+      "category": "Water Supply",
+      "department": "Water Supply Department",
+      "confidence": 0.63,
+      "priority": "Medium",
+      "locationText": "",
+      "latitude": "17.079436831949327",
+      "longitude": "81.90146522260756",
+      "image": "/uploads/1791133091200-23053b7876.webp",
+      "resolutionImage": "/uploads/1791178230592-9eb02bee88.jpg",
+      "status": "Resolved",
+      "adminRemarks": "your complaint is resolved",
+      "submittedAt": "2026-10-04T16:58:11.219Z",
+      "updatedAt": "2026-10-05T05:30:30.595Z",
+      "timeline": [
+        {
+          "status": "Registered",
+          "remark": "Complaint submitted by citizen.",
+          "at": "2026-10-04T16:58:11.219Z"
+        },
+        {
+          "status": "Registered",
+          "remark": "it will resolve in 10 days",
+          "at": "2026-10-04T17:00:05.464Z",
+          "photo": null
+        },
+        {
+          "status": "Resolved",
+          "remark": "your complaint is resolved Repair completed; after-repair photo uploaded.",
+          "at": "2026-10-04T17:09:25.059Z",
+          "photo": "/uploads/1791133765047-09890c7e29.jpg"
+        },
+        {
+          "status": "Resolved",
+          "remark": "your complaint is resolved Repair completed; after-repair photo uploaded.",
+          "at": "2026-10-05T05:29:10.673Z",
+          "photo": "/uploads/1791178150641-52a1247d56.png"
+        },
+        {
+          "status": "Resolved",
+          "remark": "your complaint is resolved Repair completed; after-repair photo uploaded.",
+          "at": "2026-10-05T05:30:30.595Z",
+          "photo": "/uploads/1791178230592-9eb02bee88.jpg"
+        }
+      ]
+    }
+  ],
+  "feedback": [
+    {
+      "id": "aee6030e-c39b-48c6-b524-5d8c909812bd",
+      "userId": "3f75d65a-3175-4f90-bc92-78ccb585add1",
+      "complaintId": "SC-2026-000003",
+      "rating": 4,
+      "comment": "thank you for fixing",
+      "fixed": "partial",
+      "tags": [
+        "fixed"
+      ],
+      "reviewImage": null,
+      "createdAt": "2026-12-01T05:03:21.967Z"
+    },
+    {
+      "id": "98e1ecd1-ce54-4bfb-a4ec-63ff4cf94f1b",
+      "userId": "3f75d65a-3175-4f90-bc92-78ccb585add1",
+      "complaintId": "SC-2026-000002",
+      "rating": 4,
+      "comment": "",
+      "fixed": "",
+      "tags": [],
+      "reviewImage": null,
+      "createdAt": "2026-10-06T06:42:43.736Z"
+    },
+    {
+      "id": "76244c3f-4bd9-419a-b11c-accca04feab9",
+      "userId": "3f75d65a-3175-4f90-bc92-78ccb585add1",
+      "complaintId": "SC-2026-000001",
+      "rating": 4,
+      "comment": "",
+      "fixed": "yes",
+      "tags": [
+        "fixed"
+      ],
+      "reviewImage": null,
+      "createdAt": "2026-10-04T17:12:06.968Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "07eeadf5-fd2a-4028-90a5-cc97b548e4c7",
+      "userId": "3f75d65a-3175-4f90-bc92-78ccb585add1",
+      "complaintId": "SC-2026-000003",
+      "title": "Complaint Resolved",
+      "message": "Your complaint SC-2026-000003 has been resolved. Please rate the repair.",
+      "read": true,
+      "createdAt": "2026-10-06T08:23:28.989Z"
+    },
+    {
+      "id": "5412efb4-c367-4613-9e55-ac2294c33cc1",
+      "userId": "3f75d65a-3175-4f90-bc92-78ccb585add1",
+      "complaintId": "SC-2026-000003",
+      "title": "Complaint Updated",
+      "message": "SC-2026-000003 is now Resolved.",
+      "read": true,
+      "createdAt": "2026-10-06T08:23:28.989Z"
+    },
+    {
+      "id": "22c0342b-1091-4c73-9d83-b4fcc7e3cb86",
+      "userId": "3f75d65a-3175-4f90-bc92-78ccb585add1",
+      "complaintId": "SC-2026-000003",
+      "title": "Complaint Registered",
+      "message": "Your complaint SC-2026-000003 has been registered.",
+      "read": true,
+      "createdAt": "2026-10-06T08:22:28.566Z"
+    },
+    {
+      "id": "424bd352-65d1-40f2-8061-95d6fc4d2fc1",
+      "userId": "3f75d65a-3175-4f90-bc92-78ccb585add1",
+      "complaintId": "SC-2026-000002",
+      "title": "Complaint Resolved",
+      "message": "Your complaint SC-2026-000002 has been resolved. Please rate the repair.",
+      "read": true,
+      "createdAt": "2026-10-05T05:31:11.510Z"
+    },
+    {
+      "id": "619ff4ea-4fa2-4ca4-be63-20da0ff6edb5",
+      "userId": "3f75d65a-3175-4f90-bc92-78ccb585add1",
+      "complaintId": "SC-2026-000002",
+      "title": "Complaint Updated",
+      "message": "SC-2026-000002 is now Resolved. Admin: your complaint is resolved",
+      "read": true,
+      "createdAt": "2026-10-05T05:31:11.510Z"
+    },
+    {
+      "id": "dcb3075d-9da4-46c8-8e4b-396f90ff20f5",
+      "userId": "3f75d65a-3175-4f90-bc92-78ccb585add1",
+      "complaintId": "SC-2026-000001",
+      "title": "Complaint Updated",
+      "message": "SC-2026-000001 is now Resolved. Admin: your complaint is resolved",
+      "read": true,
+      "createdAt": "2026-10-05T05:30:30.595Z"
+    },
+    {
+      "id": "8542ac23-3c56-4c45-a4c4-c12ca19bc316",
+      "userId": "3f75d65a-3175-4f90-bc92-78ccb585add1",
+      "complaintId": "SC-2026-000001",
+      "title": "Complaint Updated",
+      "message": "SC-2026-000001 is now Resolved. Admin: your complaint is resolved",
+      "read": true,
+      "createdAt": "2026-10-05T05:29:10.673Z"
+    },
+    {
+      "id": "4d27dc87-c477-4aa3-989a-0d453209be95",
+      "userId": "3f75d65a-3175-4f90-bc92-78ccb585add1",
+      "complaintId": "SC-2026-000002",
+      "title": "Complaint Registered",
+      "message": "Your complaint SC-2026-000002 has been registered.",
+      "read": true,
+      "createdAt": "2026-10-05T04:10:01.335Z"
+    },
+    {
+      "id": "c0fe65d6-276e-44c7-8944-f944a4dbf64b",
+      "userId": "3f75d65a-3175-4f90-bc92-78ccb585add1",
+      "complaintId": "SC-2026-000001",
+      "title": "Complaint Resolved",
+      "message": "Your complaint SC-2026-000001 has been resolved. Please rate the repair.",
+      "read": true,
+      "createdAt": "2026-10-04T17:09:25.059Z"
+    },
+    {
+      "id": "320a987b-9f99-49cc-bb73-b18053e66d9f",
+      "userId": "3f75d65a-3175-4f90-bc92-78ccb585add1",
+      "complaintId": "SC-2026-000001",
+      "title": "Complaint Updated",
+      "message": "SC-2026-000001 is now Resolved. Admin: your complaint is resolved",
+      "read": true,
+      "createdAt": "2026-10-04T17:09:25.059Z"
+    },
+    {
+      "id": "993d4fac-19d5-44bc-9763-77df6ec8bd47",
+      "userId": "3f75d65a-3175-4f90-bc92-78ccb585add1",
+      "complaintId": "SC-2026-000001",
+      "title": "Complaint Updated",
+      "message": "SC-2026-000001 is now Registered. Admin: it will resolve in 10 days",
+      "read": true,
+      "createdAt": "2026-10-04T17:00:05.464Z"
+    },
+    {
+      "id": "0559414f-995c-441d-a27a-10871fc929f3",
+      "userId": "3f75d65a-3175-4f90-bc92-78ccb585add1",
+      "complaintId": "SC-2026-000001",
+      "title": "Complaint Registered",
+      "message": "Your complaint SC-2026-000001 has been registered.",
+      "read": true,
+      "createdAt": "2026-10-04T16:58:11.219Z"
+    }
+  ],
+  "complaintNumber": 4
+}
